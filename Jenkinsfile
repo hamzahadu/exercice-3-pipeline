@@ -4,8 +4,15 @@ pipeline {
     stages {
         stage('Informations') {
             steps {
-                sh 'date'
-                sh 'ls -la'
+                script {
+                    if (isUnix()) {
+                        sh 'date'
+                        sh 'ls -la'
+                    } else {
+                        bat 'date /t & time /t'
+                        bat 'dir /a'
+                    }
+                }
             }
         }
     }
