@@ -1,0 +1,8 @@
+stages:
+  - inspect
+
+infos-machine:
+  stage: inspect
+  script:
+    - date
+    - ls -la
